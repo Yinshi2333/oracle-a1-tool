@@ -397,7 +397,18 @@ def run_day(a, st):
 
     st["done"] = True
     save_state(st)
-    log(f"今日结束，共尝试 {st['attempts']} 次，未抢到容量；明天 08:00–09:00 自动继续")
+    end = datetime.now(CN)
+    log(f"今日结束，共尝试 {st['attempts']} 次，未抢到容量；明天 05:00–06:00 自动继续")
+    notify(
+        "【引识】甲骨文 A1 今日抢容量结束 · 未抢到",
+        f"日期：{end:%Y-%m-%d}\n"
+        f"结束时间：{end:%Y-%m-%d %H:%M:%S}\n"
+        f"今日尝试：{st['attempts']}/{MAX_PER_DAY} 次（每个时刻轮询 3 个可用域）\n"
+        f"结果：未抢到容量，各可用域均未命中。\n"
+        f"说明：A1 属共享算力，有人释放才有货，未抢到属正常情况，请继续等待。\n"
+        f"明天：{WINDOW_START_H:02d}:00–{WINDOW_END_H:02d}:00 之间随机起点，自动继续尝试。\n"
+        f"明细：登录服务器执行 tail -40 ~/.oci-a1/retry.log\n",
+    )
     return 1
 
 
