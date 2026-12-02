@@ -527,7 +527,7 @@ def main():
         return 0 if r == "ok" else 1
 
     target = ensure_target(st)
-    log(f"[调度] 今日随机开始点 {target}，上限 {MAX_PER_DAY} 次，间隔 10 分钟 / 每 3 次后 2 小时")
+    log(f"[调度] 今日随机开始点 {target}，上限 {MAX_PER_DAY} 次，间隔 8 分钟 / 每 5 次后 20 分钟")
 
     if os.path.exists(FLAG):
         log("[调度] 已存在成功标记，本次不执行。需要再开请在控制台确认后 --reset")
